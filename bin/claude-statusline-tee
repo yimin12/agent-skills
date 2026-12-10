@@ -1,0 +1,15 @@
+#!/bin/sh
+# Claude Code statusLine wrapper (MBP): keep the JSON Claude Code sends to the status line, which
+# holds the subscription quota (rate_limits), for scripts/ai_usage.py, then hand it unchanged to
+# the real status line. Source: the agent-skills repo, bin/; install.py links it into ~/.local/bin (develop.md 19.9).
+dir="$HOME/.claude/state"
+tmp="$dir/.statusline.$$"
+mkdir -p "$dir"
+tee "$tmp" | node "$HOME/project/llm-cost-monitor/bin/devbar-statusline.js"
+status=$?
+if grep -q '"rate_limits"' "$tmp" 2>/dev/null; then
+  chmod 600 "$tmp"; mv -f "$tmp" "$dir/statusline-last.json"
+else
+  rm -f "$tmp"
+fi
+exit $status

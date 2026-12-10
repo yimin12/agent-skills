@@ -1,0 +1,4 @@
+interface:
+  display_name: "课程实战速查表"
+  short_description: "将课程笔记整理为含用法、实战例子与适用场景总结的紧凑中文速查表"
+  default_prompt: "使用 $course-cheatsheet 将这些课程资料整理为紧凑中文速查表，补充实战例子和简短适用场景总结。"

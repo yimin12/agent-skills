@@ -1,0 +1,28 @@
+\documentclass[9pt]{extarticle}
+\usepackage[a4paper,landscape,margin=7mm]{geometry}
+\usepackage{fontspec,xeCJK,xcolor,multicol,fancyvrb}
+\usepackage[most]{tcolorbox}
+\IfFontExistsTF{Helvetica Neue}{\setmainfont{Helvetica Neue}}{\setmainfont{TeX Gyre Heros}}
+\IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=0.88]}{\setmonofont{Latin Modern Mono}[Scale=0.88]}
+\IfFontExistsTF{PingFang SC}{\setCJKmainfont{PingFang SC}\setCJKmonofont{PingFang SC}}{\setCJKmainfont{FandolHei-Regular}\setCJKmonofont{FandolHei-Regular}}
+\definecolor{teal}{HTML}{3E8A80}
+\definecolor{lteal}{HTML}{CFE6E2}
+\definecolor{lyel}{HTML}{FFFBCC}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{5mm}
+\fvset{fontsize=\small,baselinestretch=1.03}
+\newcommand{\Sec}[2]{\begin{tcolorbox}[colback=teal,colframe=teal,arc=0pt,boxrule=0pt,left=2mm,right=2mm,top=1mm,bottom=1mm]
+{\color{white}\large\bfseries #1\par\small\itshape #2}\end{tcolorbox}}
+\newtcolorbox{card}[1]{colback=lyel,colframe=lteal,colbacktitle=lteal,coltitle=black,fonttitle=\bfseries,title={#1},arc=0pt,boxrule=0pt,left=2mm,right=2mm,top=1mm,bottom=1mm,before skip=1mm,after skip=1mm}
+\newenvironment{topic}[2]{\par\noindent\begin{minipage}{\linewidth}\Sec{#1}{#2}}{\end{minipage}\par\vspace{1mm}}
+\pagestyle{plain}
+\begin{document}
+\begin{center}{\LARGE\bfseries\color{teal}课程实战速查表}\end{center}
+\begin{multicols*}{3}\raggedright\raggedcolumns
+\input{overview.tex}
+\end{multicols*}
+\newpage
+\begin{multicols*}{2}\raggedright\raggedcolumns
+\input{examples.tex}
+\end{multicols*}
+\end{document}

@@ -1,0 +1,47 @@
+{
+  "targets": {
+    "claude": {"home": "~/.claude", "dir": "~/.claude/skills"},
+    "codex": {"home": "~/.codex", "dir": "~/.agents/skills"},
+    "gemini": {"home": "~/.gemini", "dir": "~/.gemini/skills"}
+  },
+  "only": {
+    "course-cheatsheet": ["codex"],
+    "deeppapernote": ["codex"],
+    "paper-intake": ["codex"]
+  },
+  "vendor": {
+    "diagnosing-bugs": {"repo": "mattpocock/skills", "path": "skills/engineering/diagnosing-bugs",
+      "commit": "f3fc5632f401156837ee3872f14fe33ccf1024ea", "tree": "5fdd6cc53385395441910b026c72d71768e993d4"},
+    "grilling": {"repo": "mattpocock/skills", "path": "skills/productivity/grilling",
+      "commit": "7739eaed7f8f3915437a8def198a6d0d7206dbc7", "tree": "f551b6e0d219fdda0b6abf277f8f915b3127d1e9"},
+    "writing-for-agents": {"repo": "mattpocock/skills", "path": "skills/productivity/writing-for-agents",
+      "commit": "321658273cb1d20b76026717d027d505790106d4", "tree": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b"},
+    "principle-prove-it-works": {"repo": "backnotprop/pstack", "path": "skills/principle-prove-it-works",
+      "commit": "c0c3f13cc58005cce7f28c1e6d7ccc439867f171", "tree": "41e2142b6479db1dfdb9c2a3b856a895af61089d"},
+    "find-skills": {"repo": "vercel-labs/skills", "path": "skills/find-skills",
+      "commit": "773fb2c7bbf16781670a3520affc4abd0c6151ae", "tree": "76a98a285cb0434f3d39e1a873823556330e398b"},
+    "linear": {"repo": "openai/skills", "path": "skills/.curated/linear",
+      "commit": "77963424cd7687fd52e5fcfdd3f08d826ab9b1ab", "tree": "31c1648f2d1a4d05d32eab4bdfb2ed89a5541e06"}
+  },
+  "off": {
+    "grill-me": "duplicate of grilling",
+    "diagnose": "duplicate of diagnosing-bugs",
+    "write-a-skill": "duplicate of writing-for-agents",
+    "caveman": "archived on the laptop (claude-config archive/skills)",
+    "grill-with-docs": "archived on the laptop (claude-config archive/skills)",
+    "improve-codebase-architecture": "archived on the laptop (claude-config archive/skills)",
+    "prototype": "archived on the laptop (claude-config archive/skills)",
+    "setup-matt-pocock-skills": "archived on the laptop (claude-config archive/skills)",
+    "tdd": "archived on the laptop (claude-config archive/skills)",
+    "to-issues": "archived on the laptop (claude-config archive/skills)",
+    "to-prd": "archived on the laptop (claude-config archive/skills)",
+    "triage": "archived on the laptop (claude-config archive/skills)",
+    "zoom-out": "archived on the laptop (claude-config archive/skills)",
+    "notebooklm": "archived on the laptop (claude-config archive/skills)",
+    "moomooapi": "places orders: no trading tools until the user defines a strategy",
+    "install-moomoo-opend": "moomoo trading gateway: no trading tools until the user defines a strategy",
+    "playwright-cli": "was on ubuntu-5090 only, never used",
+    "reverse-engineer-anything-self-learning-loop": "was on orca02 only, never used"
+  },
+  "bin": ["claude-statusline-tee"]
+}
