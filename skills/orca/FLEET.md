@@ -19,8 +19,9 @@ windows-5080 run 24/7, so only this extra draw counts; waking windows-5080 adds 
   user names a node.
 - orca01/orca02 mount the Obsidian vault at `/srv/vault` (https://obsidian.dev.example.com, ~1 min
   lag). Agents write under `40 AI 产出/` only (reports: `40 AI 产出/研究报告/`).
-- `autosearch` + Agent Reach: orca01, orca02, Mac mini. ubuntu-5090: `autosearch` only, so
-  platform-only sources (Xiaohongshu, Bilibili…) go elsewhere.
+- Skills: the same set on every node and agent, from the agent-skills repo (Forgejo, pulled every
+  15 min; its README). The Agent Reach CLI is on orca01, orca02, Mac mini only, so platform-only
+  sources (Xiaohongshu, Bilibili…) go there.
 - The laptop coordinates. Work needing kubectl, Vault or `~/.homelab` stays there.
 
 ## Routing
