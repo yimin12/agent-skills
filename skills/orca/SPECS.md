@@ -34,6 +34,9 @@ What to report, and the status to set.
 - **Self-contained:** full URLs, paths, repo and branch, exact field names.
 - **Testable acceptance:** "API 返回 `1.2`" passes; "配置正确" does not. At least one check must look at
   the real system, not just that a file changed. Say whether a non-zero exit is a failure or part of the report.
+- **Tests are the worker's exit, not its target:** say that a test judged wrong or impossible to pass means stop and
+  report (which test, why, evidence), which counts as done; the worker must not edit existing tests or hard-code
+  answers to turn them green.
 - **Unverified is labeled:** mark assumptions; never present a guess as fact.
 - **No secrets:** name them by storage path. A step that creates a secret says where it must be stored
   and how to enter it without printing it.
