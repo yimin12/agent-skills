@@ -1,35 +1,72 @@
 # agent-skills
 
-所有机器共用的 agent skill 和脚本。每台机器都装同一套，不按节点区分。
+A collection of original agent workflows and a manifest-driven installer that deploys them to Claude Code, Codex, and Gemini from one checkout.
 
-| 路径 | 内容 |
-|---|---|
-| `skills/` | 自己写的和改过的 skill，以这里为准 |
-| `skills.json` | 清单：链接到哪些 agent（`targets`），只给部分 agent 的（`only`），第三方 skill 的来源、固定的 commit 和 tree hash（`vendor`），以及停用的名字和原因（`off`） |
-| `bin/` | 链接到 `~/.local/bin` 的脚本（`skills.json` 的 `bin`） |
-| `install.py` | 拉取、链接、归档；用法写在文件开头 |
+![Installer flow from author-owned skill folders and third-party pins through verification and archiving to three agent clients](docs/images/installation.svg)
 
-## 链接到哪里
+## What it does
 
-| agent | skill 目录 | 条件 |
-|---|---|---|
-| Claude Code | `~/.claude/skills` | 有 `~/.claude` |
-| Codex | `~/.agents/skills` | 有 `~/.codex` |
-| Gemini / Antigravity | `~/.gemini/skills` | 有 `~/.gemini` |
+- Links local skill folders into detected agent clients and applies per-skill target rules from the manifest.
+- Resolves optional third-party skills at pinned commits, verifies their directory tree hashes, and caches verified copies outside the checkout. The repository ships the pins.
+- Archives disabled skills and conflicting entries under dated directories, and links manifest-listed helper scripts.
+- Offers a status view and a periodic pull mode for keeping separate checkouts aligned.
 
-- `install.py` 只管清单里出现的名字。清单外的条目原样保留，包括 Orca 自带的 `orca-cli`、`orchestration`、`orca-computer-use`，以及 Claude app 同步的 `synced/`。
-- 挡路的条目和 `off` 里的名字会移到 `~/.agent-skills-archive/<日期>/`，不会删除。
-- 第三方 skill 下载到 `~/.cache/agent-skills/vendor/`。tree hash 对不上就不链接，缓存被改过会重新下载。
+## Architecture
 
-## 机器
+```mermaid
+flowchart LR
+    Local["Original skills and helpers"] --> Install["install.py"]
+    Manifest["skills.json"] --> Install
+    Install -->|"Fetch pinned commit and verify tree"| Cache["Third-party cache"]
+    Cache -->|"Verified folder"| Install
+    Install -->|"Symlink per target"| Clients["Claude Code / Codex / Gemini"]
+    Install -->|"Symlink listed helpers"| Bin["User bin directory"]
+    Install -->|"Move disabled or conflicting entries"| Archive["Dated archive"]
+```
 
-- **笔记本：** `~/agent-skills` 是编辑用的 checkout，改完运行 `python3 install.py`，然后 commit 并 push。
-- **节点**（orca01、orca02、Mac mini、ubuntu-5090）：用只读机器账号 `skills-reader` 克隆，每台一个 token（`secret/homelab/agent-skills-reader`）。每 15 分钟运行一次 `install.py --pull`（Linux 用 systemd user timer `agent-skills.timer`，macOS 用 launchd `org.example.agent-skills`，日志在 `~/Library/Logs/agent-skills.log`）。节点上的 checkout 设了 `agent-skills.mirror=true`：本地改动先存成 `~/.cache/agent-skills/local-edits-*.patch`，再还原。
-- **新机器：** 运行 homelab 仓库的 `scripts/setup_agent_skills.py <节点>`（develop.md 19.6）。Windows 暂不支持（需要开发者模式才能建符号链接）。
+[install.py](install.py) discovers first-party skills by looking for `SKILL.md` under [skills/](skills/). [skills.json](skills.json) supplies client discovery paths (`targets`), client-specific rules (`only`), third-party pins (`vendor`), disabled names (`off`), and helper scripts (`bin`).
 
-## 常用操作
+### Included workflows
 
-- **改 skill：** 编辑 `skills/<名字>/`，然后 commit 并 push。节点 15 分钟内更新。
-- **加第三方 skill：** 在 `vendor` 里写上 `repo`、`path`、`commit`，以及该目录的 `tree`（`git rev-parse <commit>:<path>`）。
-- **停用：** 把名字移到 `off`，写明原因。各机器下次运行时会归档它。
-- **恢复：** 从 `off` 中删掉这个名字，再把它放回 `skills/` 或 `vendor`。旧副本在 `~/.agent-skills-archive/`。
+| Workflow | What it produces |
+| --- | --- |
+| [Paper intake](skills/paper-intake/SKILL.md) | Linked paper notes, PDFs, and catalog entries in an Obsidian workspace |
+| [Video to notes](skills/convert-vedio/SKILL.md) and [course cheatsheets](skills/course-cheatsheet/SKILL.md) | Structured study notes and compact practice references |
+| [Goal handoff](skills/goal-handoff/SKILL.md) and [work delta](skills/work-delta/SKILL.md) | Explicit dispatch scope and a summary of changes since the last checkpoint |
+| [Candidate verification](skills/verify-candidate/SKILL.md) | Acceptance evidence for a specified commit or artifact |
+
+## Engineering highlights
+
+- **Pin the source and verify the installed files.** Each third-party entry records a repository, subdirectory, commit, and expected Git tree hash. The installer checks cached trees and validates fresh downloads before linking them. If verification fails, the existing client entry stays in place. [Installer](install.py) · [Manifest](skills.json)
+- **Preserve user files when reconciling links.** Conflicts and disabled entries move to a dated archive with collision-safe suffixes. Correct links are reused and unrelated unmanaged entries are left alone. [Installer](install.py)
+- **Keep scheduled updates predictable.** A file lock serializes installation runs for the same user. `--pull` uses a fast-forward merge and skips the update when an ordinary checkout has tracked edits. [Installer](install.py)
+
+## Tech stack
+
+Python 3.9+ standard library, Git, and filesystem symlinks on macOS and Linux. The optional timer uses launchd on macOS or a systemd user unit on Linux.
+
+## Getting started
+
+From the checkout, inspect the detected clients and current skill entries.
+
+```bash
+python3 install.py --status
+```
+
+To install, set up the clients you want to target and run `python3 install.py`. It uses each client's user configuration directory to decide whether to link skills. On a fresh machine the bundled manifest's third-party pins require network access to fetch their archives. For a first-party-only install, set `vendor` to an empty object in your local copy of [skills.json](skills.json).
+
+Use `python3 install.py --pull` to fetch from `origin`, fast-forward from the configured upstream, and reconcile links. `python3 install.py --timer` installs the periodic pull job on a host with the corresponding service manager.
+
+## Tests
+
+A source scan with `rg -c '^def test_' skills/convert-vedio/scripts/test_core.py` found **16 test functions** in the video workflow, including parameterized functions and a live-service check. To run the suite with pytest installed:
+
+```bash
+python3 -m pytest -q skills/convert-vedio/scripts/test_core.py
+```
+
+A separate offline installer check exercised three client targets, Codex-only filtering, archived entries, and vendor-cache reuse. A synthetic archive with a mismatched tree pin was rejected and the existing link stayed in place.
+
+## Status and limitations
+
+The installer targets macOS and Linux. Installed workflows have their own prerequisites. Orca fleet workflows need an Orca setup, video conversion needs a separate local application, and paper intake uses an Obsidian workspace and a deep-reading workflow. See the individual [skill definitions](skills/) for setup details.

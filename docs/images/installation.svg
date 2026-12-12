@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="424" viewBox="0 0 1024 424" role="img" aria-labelledby="title desc">
+  <title id="title">agent-skills installation flow</title>
+  <desc id="desc">The installer reads the original skill folders and manifest, verifies third-party pins in a cache, and links skills to Claude Code, Codex, and Gemini. Disabled or conflicting entries go to a dated archive.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#65747e"/>
+    </marker>
+  </defs>
+  <rect width="1024" height="424" rx="22" fill="#f6f4ed"/>
+  <path d="M32 103H992" stroke="#d5d7cd"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="32" y="52" font-size="30" font-weight="700" fill="#203232">agent-skills</text>
+    <text x="32" y="79" font-size="16" fill="#425654">One checkout for skills across three agent clients</text>
+
+    <rect x="32" y="134" width="254" height="86" rx="12" fill="#fffefa" stroke="#c6cfc7"/>
+    <text x="51" y="169" font-size="19" font-weight="700" fill="#203232">Original skill folders</text>
+    <text x="51" y="195" font-size="15" fill="#425654">Local skills and helper scripts</text>
+
+    <rect x="32" y="248" width="254" height="119" rx="12" fill="#fffefa" stroke="#c6cfc7"/>
+    <text x="51" y="282" font-size="19" font-weight="700" fill="#203232">skills.json</text>
+    <text x="51" y="310" font-size="15" fill="#425654">Targets and disabled names</text>
+    <text x="51" y="338" font-size="15" fill="#425654">Vendor commit + tree pins</text>
+
+    <rect x="348" y="134" width="328" height="233" rx="14" fill="#deeee5" stroke="#488069" stroke-width="2"/>
+    <text x="369" y="173" font-size="23" font-weight="700" fill="#1b392e">install.py</text>
+    <path d="M369 191H655" stroke="#adccba"/>
+    <text x="369" y="221" font-size="16" font-weight="650" fill="#1b392e">Verify and cache vendor files</text>
+    <text x="369" y="247" font-size="14" fill="#405a50">Fetch pinned revision · check Git tree hash</text>
+    <text x="369" y="288" font-size="16" font-weight="650" fill="#1b392e">Reconcile links and archives</text>
+    <text x="369" y="314" font-size="14" fill="#405a50">Apply target rules · preserve conflicts</text>
+
+    <rect x="738" y="134" width="254" height="123" rx="12" fill="#fffefa" stroke="#c6cfc7"/>
+    <text x="758" y="168" font-size="19" font-weight="700" fill="#203232">Skill symlinks</text>
+    <text x="758" y="195" font-size="15" fill="#425654">Claude Code · Codex · Gemini</text>
+    <text x="758" y="222" font-size="15" fill="#425654">Helpers link into user bin</text>
+
+    <rect x="738" y="281" width="254" height="86" rx="12" fill="#fffefa" stroke="#c6cfc7"/>
+    <text x="758" y="315" font-size="19" font-weight="700" fill="#203232">Dated archive</text>
+    <text x="758" y="341" font-size="15" fill="#425654">Disabled and conflicting entries</text>
+  </g>
+  <g fill="none" stroke="#65747e" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M286 179H345"/>
+    <path d="M286 314H345"/>
+    <path d="M676 196H735"/>
+    <path d="M676 322H735"/>
+  </g>
+</svg>
